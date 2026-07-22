@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Site Packages · 9 sites · 2026-07-22</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+  :root{
+    --bg:#0e1116; --panel:#161b22; --panel2:#1c232d; --line:#2a323d;
+    --ink:#e6edf3; --mut:#9aa7b4; --accent:#4f8cff; --good:#3fb950;
+    --wrap:1080px;
+    --sans:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+    --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;font-size:15.5px}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 22px}
+  a{color:var(--accent)}
+  header.top{border-bottom:1px solid var(--line);padding:34px 0 30px;background:linear-gradient(180deg,#12171f,#0e1116)}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+  h1{font-size:28px;line-height:1.2;margin:8px 0 10px;letter-spacing:-.01em}
+  .sub{color:var(--mut);max-width:70ch}
+  section{padding:34px 0;border-bottom:1px solid var(--line)}
+  h2{font-size:18px;margin-bottom:14px;letter-spacing:-.01em}
+  h2 .n{font-family:var(--mono);color:var(--accent);margin-right:8px}
+  ol,ul{margin:0 0 0 20px}
+  li{margin:6px 0}
+  code{font-family:var(--mono);background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:.9em}
+  .callout{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;padding:16px 18px;margin-top:14px}
+  .callout.warn{border-left-color:#e3b341}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:6px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;position:relative;overflow:hidden}
+  .card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--dot,#4f8cff)}
+  .card h3{font-size:16px;display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+  .card h3 .dom{font-family:var(--mono);font-size:12.5px;color:var(--mut);font-weight:400}
+  .card p.desc{color:var(--mut);font-size:14px;margin:7px 0 12px}
+  .meta{font-size:13px;color:var(--mut);margin:3px 0}
+  .meta b{color:var(--ink);font-weight:600}
+  .meta .mono{font-family:var(--mono)}
+  .dl{display:inline-block;margin-top:12px;background:var(--dot,#4f8cff);color:#0b0e13;font-weight:700;text-decoration:none;padding:9px 16px;border-radius:8px;font-size:14px}
+  .dl:hover{filter:brightness(1.08)}
+  .tag{display:inline-block;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);border:1px solid var(--line);border-radius:20px;padding:2px 9px;margin-left:auto}
+  footer{padding:26px 0 60px;color:var(--mut);font-size:13px}
+  @media(max-width:720px){.grid{grid-template-columns:1fr}h1{font-size:23px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="eyebrow">Deployment handoff · 2026-07-22</div>
+  <h1>Site Packages — 9 independent websites</h1>
+  <p class="sub">Nine separate static sites, one ZIP each. Every site is its own brand, design, and structure — deploy each to its own domain. No build step; just upload and extract. Each ZIP already contains its <code>.htaccess</code> at the root.</p>
+</div></header>
+
+<section><div class="wrap">
+  <h2><span class="n">A.</span>How to deploy each site (same steps for all nine)</h2>
+  <ol>
+    <li>Download the site's ZIP below.</li>
+    <li>In cPanel → <b>File Manager</b>, open that domain's document root — <code>public_html</code> for the primary domain, or the addon/subdomain's own folder (e.g. <code>public_html/voiajtravels.com</code>) for an addon domain.</li>
+    <li><b>Upload</b> the ZIP into that folder, then right-click → <b>Extract</b>. Files (including the hidden <code>.htaccess</code>) land at the root — no wrapper folder.</li>
+    <li>Delete the ZIP afterward. Visit the domain to confirm it loads.</li>
+    <li>In cPanel, make sure <b>SSL/AutoSSL</b> is active for the domain (the <code>.htaccess</code> forces HTTPS + non-www).</li>
+  </ol>
+  <div class="callout warn">
+    <b>Two setup tasks per site (needed for the forms to work):</b>
+    <ol>
+      <li>In cPanel → <b>Email Accounts</b>, create the mailbox shown on that site's card (e.g. <code>hello@voiajtravels.com</code>). That's where its form messages are sent.</li>
+      <li>After the site is live, <b>submit its form once</b> yourself. FormSubmit emails an <b>“Activate Form”</b> link to that mailbox — open it and click once. Do this per site (activation is per email address).</li>
+    </ol>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2><span class="n">B.</span>The nine sites</h2>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2><span class="n">C.</span>Keeping the sites independent (recommended)</h2>
+  <ul>
+    <li><b>Stagger the launches</b> — don't point ads at all nine on the same day.</li>
+    <li><b>Spread the hosting</b> where you can — different cPanel accounts / IPs are better than all nine on one shared IP.</li>
+    <li>If you add analytics or conversion tracking, use a <b>separate property per site</b> — never one shared tag ID across them.</li>
+    <li><b>Don't cross-link</b> the sites to each other, and keep contact details per-domain (each already uses its own email).</li>
+    <li>The phone numbers are <b>fictional placeholders</b> (555-01xx). Replace with a real number per site before running calls, or leave the form as the only contact.</li>
+  </ul>
+</div></section>
+
+<footer><div class="wrap">Nine sites, nine designs. Built 2026-07-22. This page is private (noindex) — for internal deployment only.</div></footer>
+
+<script>
+var BASE="https://github.com/oliveroliver10816/site-packages-0722/releases/download/v1/";
+var SITES=[
+ {name:"Puppy Ready",dom:"puppiessale.org",desc:"New-puppy preparation & responsible-ownership guide (informational).",email:"hello@puppiessale.org",phone:"—",form:"Newsletter + contact",dot:"#4E9E63"},
+ {name:"Four Creeks HOA",dom:"fourcreekshoa.org",desc:"Homeowners association community site — info, amenities, resident contact.",email:"board@fourcreekshoa.org",phone:"(949) 555-0143",form:"Resident contact",dot:"#2E7d6e"},
+ {name:"Zenith Global FX",dom:"zenithglobalfx.org",desc:"Visual-effects & post-production studio (motion, compositing, finishing).",email:"studio@zenithglobalfx.org",phone:"—",form:"Project inquiry",dot:"#7C4DFF"},
+ {name:"The Life Quality Project",dom:"lifequalityproject.org",desc:"Community wellbeing initiative — practical, non-medical everyday living.",email:"hello@lifequalityproject.org",phone:"—",form:"Get involved + newsletter",dot:"#3f8f78"},
+ {name:"Ultimate Oil & Gas",dom:"ultimateoilandgaz.org",desc:"B2B energy-sector field services, equipment, maintenance & safety consulting.",email:"info@ultimateoilandgaz.org",phone:"(713) 555-0182",form:"Quote request",dot:"#F2A413"},
+ {name:"Tarek Sharara",dom:"tareksharara.com",desc:"Personal brand — independent advisor & speaker on leadership and operations.",email:"hello@tareksharara.com",phone:"—",form:"Contact inquiry",dot:"#9c4a4a"},
+ {name:"Triple J Logistics",dom:"triplejlogistics.com",desc:"Freight & logistics services — truckload, LTL, warehousing, brokerage.",email:"dispatch@triplejlogistics.com",phone:"(312) 555-0177",form:"Get a quote",dot:"#FFC72C"},
+ {name:"Progarma",dom:"progarma.com",desc:"Software & digital product studio — web apps, mobile, product design.",email:"hello@progarma.com",phone:"—",form:"Start a project",dot:"#6366F1"},
+ {name:"Voiaj Travels",dom:"voiajtravels.com",desc:"Bespoke trip planning — tell us the trip, we shape and handle it.",email:"hello@voiajtravels.com",phone:"(305) 555-0164",form:"Trip inquiry",dot:"#C65D3B"}
+];
+var g=document.getElementById("grid");
+SITES.forEach(function(s){
+  var d=document.createElement("div");
+  d.className="card"; d.style.setProperty("--dot",s.dot);
+  d.innerHTML=
+    '<h3>'+s.name+' <span class="dom">'+s.dom+'</span><span class="tag">'+s.form+'</span></h3>'+
+    '<p class="desc">'+s.desc+'</p>'+
+    '<div class="meta">Form email: <b class="mono">'+s.email+'</b></div>'+
+    '<div class="meta">Phone: <b class="mono">'+s.phone+'</b></div>'+
+    '<a class="dl" href="'+BASE+s.dom+'.zip">Download '+s.dom+'.zip</a>';
+  g.appendChild(d);
+});
+</script>
+</body>
+</html>
