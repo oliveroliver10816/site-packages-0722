@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Site Packages /2 · what-movie.com · 2026-07-30</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+  :root{
+    --bg:#0e1116; --panel:#161b22; --panel2:#1c232d; --line:#2a323d;
+    --ink:#e6edf3; --mut:#9aa7b4; --accent:#F2B33D; --good:#3fb950; --warn:#e3b341;
+    --wrap:1080px;
+    --sans:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+    --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;font-size:15.5px}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 22px}
+  a{color:var(--accent)}
+  header.top{border-bottom:1px solid var(--line);padding:34px 0 30px;background:linear-gradient(180deg,#12171f,#0e1116)}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+  h1{font-size:28px;line-height:1.2;margin:8px 0 10px;letter-spacing:-.01em}
+  .sub{color:var(--mut);max-width:74ch}
+  .back{display:inline-block;margin-top:14px;font-size:13.5px;font-family:var(--mono)}
+  section{padding:34px 0;border-bottom:1px solid var(--line)}
+  h2{font-size:18px;margin-bottom:14px;letter-spacing:-.01em}
+  h2 .n{font-family:var(--mono);color:var(--accent);margin-right:8px}
+  ol,ul{margin:0 0 0 20px}
+  li{margin:6px 0}
+  p+p{margin-top:10px}
+  code{font-family:var(--mono);background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:.9em}
+  .callout{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;padding:16px 18px;margin-top:14px}
+  .callout.warn{border-left-color:var(--warn)}
+  .callout.good{border-left-color:var(--good)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;position:relative;overflow:hidden;max-width:640px}
+  .card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--accent)}
+  .card h3{font-size:16px;display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+  .card h3 .dom{font-family:var(--mono);font-size:12.5px;color:var(--mut);font-weight:400}
+  .card p.desc{color:var(--mut);font-size:14px;margin:7px 0 12px}
+  .meta{font-size:13px;color:var(--mut);margin:3px 0}
+  .meta b{color:var(--ink);font-weight:600}
+  .meta .mono{font-family:var(--mono)}
+  .dl{display:inline-block;margin-top:14px;background:var(--accent);color:#191410;font-weight:700;text-decoration:none;padding:10px 17px;border-radius:8px;font-size:14px}
+  .dl:hover{filter:brightness(1.08)}
+  .tag{display:inline-block;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);border:1px solid var(--line);border-radius:20px;padding:2px 9px;margin-left:auto}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+  th,td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  td.d{font-family:var(--mono);font-size:13px}
+  .no{color:#f0883e}
+  .yes{color:var(--good)}
+  footer{padding:26px 0 60px;color:var(--mut);font-size:13px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="eyebrow">Deployment handoff · page 2 · 2026-07-30</div>
+  <h1>Site Package — what-movie.com</h1>
+  <p class="sub">One site, one ZIP. Same standard as the nine on page 1: multi-page static site, no build step, its own design and its own mailbox. Upload and extract — the <code>.htaccess</code> is already at the root of the ZIP.</p>
+  <a class="back" href="../">← back to the nine sites (2026-07-22)</a>
+</div></header>
+
+<section><div class="wrap">
+  <h2><span class="n">A.</span>Deploy it</h2>
+  <ol>
+    <li>Download the ZIP below.</li>
+    <li>In cPanel → <b>File Manager</b>, open the document root for <code>what-movie.com</code> — <code>public_html</code> if it's the primary domain, or the addon domain's own folder (e.g. <code>public_html/what-movie.com</code>).</li>
+    <li><b>Upload</b> the ZIP into that folder, then right-click → <b>Extract</b>. Files land at the root with no wrapper folder, including the hidden <code>.htaccess</code>.</li>
+    <li>Delete the ZIP afterwards. Load the domain to confirm it comes up.</li>
+    <li>In cPanel, confirm <b>SSL/AutoSSL</b> is active — the <code>.htaccess</code> forces HTTPS and strips <code>www</code>.</li>
+  </ol>
+  <div class="callout warn">
+    <b>Two setup tasks, both needed before the form works:</b>
+    <ol>
+      <li>cPanel → <b>Email Accounts</b> → create <code>hello@what-movie.com</code>. That is where form messages go.</li>
+      <li>Once the site is live, <b>submit the form once</b> yourself. FormSubmit emails an <b>“Activate Form”</b> link to that mailbox — open it and click once. Until that click, submissions silently vanish.</li>
+    </ol>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2><span class="n">B.</span>The site</h2>
+  <div class="card">
+    <h3>what-movie.com <span class="dom">9 pages</span><span class="tag">Contact form</span></h3>
+    <p class="desc">An independent “what should I watch” guide — a three-question picker (who’s in the room · how you want it to feel · how much evening is left) that returns a short list, plus three written guides. 35 titles, all descriptions written by hand.</p>
+    <div class="meta">Form email: <b class="mono">hello@what-movie.com</b></div>
+    <div class="meta">Phone: <b class="mono">(213) 555-0119</b> — fictional placeholder, replace before running call ads</div>
+    <div class="meta">Pages: <b>index · how-to-pick · by-mood · who-youre-with · contact · privacy · terms · thanks · 404</b></div>
+    <a class="dl" href="https://github.com/oliveroliver10816/site-packages-0722/releases/download/v2/what-movie.com.zip">Download what-movie.com.zip</a>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2><span class="n">C.</span>Why this domain and not one of the others</h2>
+  <p class="sub">Ten domains were supplied. The instruction was to avoid anything that lands in the <b>Local Services Ads</b> vertical or that needs a certificate or approval later. That decides most of the list.</p>
+  <table>
+    <tr><th>Domain</th><th>Read</th><th>Status</th></tr>
+    <tr><td class="d">what-movie.com</td><td>What-to-watch guide</td><td class="yes">Built — no certificate, no LSA, no restricted category</td></tr>
+    <tr><td class="d">seabaughsoutdoorservices.com</td><td>Lawn / tree / grounds work</td><td class="no">Blocked — this is squarely the LSA vertical, where Google pushes licence and background-check verification</td></tr>
+    <tr><td class="d">smartpharmacare.com</td><td>Pharmacy / medicines</td><td class="no">Blocked — healthcare and medicines need advertiser certification</td></tr>
+    <tr><td class="d">seniorsmart.info</td><td>Modern mobility kit for seniors</td><td>Next up, as an e-commerce build — must stay off medical claims and off insurance/Medicare</td></tr>
+    <tr><td class="d">thriveserver2.info · mcapp.info · wowmash.com · faose.org · ppema.org · nbzl.org</td><td>No niche in the name</td><td>Open — niche gets chosen and flagged before each build, as with ClearPath and Chad Enhite</td></tr>
+  </table>
+</div></section>
+
+<section><div class="wrap">
+  <h2><span class="n">D.</span>What was deliberately kept off this site</h2>
+  <p class="sub">This is a films site, so the two risks are piracy signals and copyright. Both were designed out rather than written around — please don’t add any of it back:</p>
+  <ul>
+    <li><b>No “free”, “stream”, “download”, “watch now”, “full movie”, “HD”.</b> Not one instance on any page.</li>
+    <li><b>No “where to watch”.</b> The site says outright it doesn’t host, stream, sell or link to any video, and never names a platform. Availability changes weekly by country — publishing it would be wrong within a month and reads like an index.</li>
+    <li><b>No film artwork at all.</b> There is not a single <code>&lt;img&gt;</code> on the site. No posters, stills, or logos — every graphic is drawn in code. That removes the copyright surface entirely.</li>
+    <li><b>No star ratings and no review markup.</b> Film titles are named descriptively only, with a no-affiliation line in the terms.</li>
+    <li><b>No claims that can’t be backed</b> — no user counts, awards, “#1”, testimonials or guarantees, and no affiliate links.</li>
+  </ul>
+  <div class="callout good">
+    <b>Tested, not assumed.</b> All 9 pages render clean on desktop and mobile — zero console errors, zero failed requests, zero sideways scroll. The picker was driven through all <b>72</b> question combinations: it never returns a dead end, and a room with kids in it never gets offered an adult title. The site also works fully with JavaScript switched off.
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2><span class="n">E.</span>Before you point ads at it</h2>
+  <ul>
+    <li><b>Replace or remove the phone number.</b> <code>(213) 555-0119</code> is a fictional 555 placeholder — fine for a form-only launch, wrong for call ads.</li>
+    <li><b>If you add Google Analytics, edit <code>privacy.html</code> first.</b> It currently states that no analytics script is installed and no cookies are set. That is true today and must not be left as a false statement.</li>
+    <li><b>Use a separate analytics property</b> for this domain — never a tag ID shared with the other sites.</li>
+    <li><b>Don’t cross-link</b> it to any of the other sites, and keep its contact details on its own domain.</li>
+  </ul>
+</div></section>
+
+<footer><div class="wrap">Built 2026-07-30. One site, nine pages. This page is private (noindex) — internal deployment use only.</div></footer>
+</body>
+</html>
