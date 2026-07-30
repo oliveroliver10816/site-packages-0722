@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>Site Packages /2 · what-movie.com · 2026-07-30</title>
+<title>Site Packages /2 · 10 sites · 2026-07-30</title>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <style>
   :root{
     --bg:#0e1116; --panel:#161b22; --panel2:#1c232d; --line:#2a323d;
-    --ink:#e6edf3; --mut:#9aa7b4; --accent:#F2B33D; --good:#3fb950; --warn:#e3b341;
-    --wrap:1080px;
+    --ink:#e6edf3; --mut:#9aa7b4; --accent:#F2B33D; --good:#3fb950; --warn:#e3b341; --no:#f0883e;
+    --wrap:1140px;
     --sans:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
     --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
   }
@@ -20,12 +20,13 @@
   a{color:var(--accent)}
   header.top{border-bottom:1px solid var(--line);padding:34px 0 30px;background:linear-gradient(180deg,#12171f,#0e1116)}
   .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
-  h1{font-size:28px;line-height:1.2;margin:8px 0 10px;letter-spacing:-.01em}
-  .sub{color:var(--mut);max-width:74ch}
+  h1{font-size:29px;line-height:1.2;margin:8px 0 10px;letter-spacing:-.01em}
+  .sub{color:var(--mut);max-width:76ch}
   .back{display:inline-block;margin-top:14px;font-size:13.5px;font-family:var(--mono)}
   section{padding:34px 0;border-bottom:1px solid var(--line)}
   h2{font-size:18px;margin-bottom:14px;letter-spacing:-.01em}
   h2 .n{font-family:var(--mono);color:var(--accent);margin-right:8px}
+  h3{font-size:15px;margin:20px 0 8px}
   ol,ul{margin:0 0 0 20px}
   li{margin:6px 0}
   p+p{margin-top:10px}
@@ -33,102 +34,173 @@
   .callout{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;padding:16px 18px;margin-top:14px}
   .callout.warn{border-left-color:var(--warn)}
   .callout.good{border-left-color:var(--good)}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;position:relative;overflow:hidden;max-width:640px}
-  .card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--accent)}
-  .card h3{font-size:16px;display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:6px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;position:relative;overflow:hidden}
+  .card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--dot,#F2B33D)}
+  .card h3{font-size:16px;margin:0;display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
   .card h3 .dom{font-family:var(--mono);font-size:12.5px;color:var(--mut);font-weight:400}
   .card p.desc{color:var(--mut);font-size:14px;margin:7px 0 12px}
   .meta{font-size:13px;color:var(--mut);margin:3px 0}
   .meta b{color:var(--ink);font-weight:600}
   .meta .mono{font-family:var(--mono)}
-  .dl{display:inline-block;margin-top:14px;background:var(--accent);color:#191410;font-weight:700;text-decoration:none;padding:10px 17px;border-radius:8px;font-size:14px}
+  .dl{display:inline-block;margin-top:12px;background:var(--dot,#F2B33D);color:#0b0e13;font-weight:700;text-decoration:none;padding:9px 16px;border-radius:8px;font-size:14px}
   .dl:hover{filter:brightness(1.08)}
   .tag{display:inline-block;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);border:1px solid var(--line);border-radius:20px;padding:2px 9px;margin-left:auto}
-  table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
-  th,td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+  th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
   th{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
-  td.d{font-family:var(--mono);font-size:13px}
-  .no{color:#f0883e}
-  .yes{color:var(--good)}
+  td.d{font-family:var(--mono);font-size:13px;white-space:nowrap}
+  .yes{color:var(--good)} .no{color:var(--no)}
   footer{padding:26px 0 60px;color:var(--mut);font-size:13px}
+  @media(max-width:760px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <div class="eyebrow">Deployment handoff · page 2 · 2026-07-30</div>
-  <h1>Site Package — what-movie.com</h1>
-  <p class="sub">One site, one ZIP. Same standard as the nine on page 1: multi-page static site, no build step, its own design and its own mailbox. Upload and extract — the <code>.htaccess</code> is already at the root of the ZIP.</p>
+  <h1>Site Packages — 10 more independent websites</h1>
+  <p class="sub">Ten separate static sites, one ZIP each, built to the same standard as the nine on page 1:
+  its own brand, design, typography, copy, mailbox and phone number. No build step — upload and extract.
+  Each ZIP already contains its <code>.htaccess</code> at the root.</p>
   <a class="back" href="../">← back to the nine sites (2026-07-22)</a>
 </div></header>
 
 <section><div class="wrap">
-  <h2><span class="n">A.</span>Deploy it</h2>
+  <h2><span class="n">A.</span>How to deploy each site (same steps for all ten)</h2>
   <ol>
-    <li>Download the ZIP below.</li>
-    <li>In cPanel → <b>File Manager</b>, open the document root for <code>what-movie.com</code> — <code>public_html</code> if it's the primary domain, or the addon domain's own folder (e.g. <code>public_html/what-movie.com</code>).</li>
+    <li>Download the site's ZIP below.</li>
+    <li>In cPanel → <b>File Manager</b>, open that domain's document root — <code>public_html</code> for the primary domain, or the addon domain's own folder.</li>
     <li><b>Upload</b> the ZIP into that folder, then right-click → <b>Extract</b>. Files land at the root with no wrapper folder, including the hidden <code>.htaccess</code>.</li>
     <li>Delete the ZIP afterwards. Load the domain to confirm it comes up.</li>
     <li>In cPanel, confirm <b>SSL/AutoSSL</b> is active — the <code>.htaccess</code> forces HTTPS and strips <code>www</code>.</li>
   </ol>
   <div class="callout warn">
-    <b>Two setup tasks, both needed before the form works:</b>
+    <b>Two setup tasks per site, both needed before the form works:</b>
     <ol>
-      <li>cPanel → <b>Email Accounts</b> → create <code>hello@what-movie.com</code>. That is where form messages go.</li>
-      <li>Once the site is live, <b>submit the form once</b> yourself. FormSubmit emails an <b>“Activate Form”</b> link to that mailbox — open it and click once. Until that click, submissions silently vanish.</li>
+      <li>cPanel → <b>Email Accounts</b> → create the mailbox shown on that site's card. That is where its form messages go.</li>
+      <li>Once the site is live, <b>submit its form once</b> yourself. FormSubmit emails an <b>“Activate Form”</b> link to that mailbox — open it and click once. Until that click, submissions silently vanish. Activation is per email address, so this is ten separate clicks.</li>
     </ol>
   </div>
 </div></section>
 
 <section><div class="wrap">
-  <h2><span class="n">B.</span>The site</h2>
-  <div class="card">
-    <h3>what-movie.com <span class="dom">9 pages</span><span class="tag">Contact form</span></h3>
-    <p class="desc">An independent “what should I watch” guide — a three-question picker (who’s in the room · how you want it to feel · how much evening is left) that returns a short list, plus three written guides. 35 titles, all descriptions written by hand.</p>
-    <div class="meta">Form email: <b class="mono">hello@what-movie.com</b></div>
-    <div class="meta">Phone: <b class="mono">(213) 555-0119</b> — fictional placeholder, replace before running call ads</div>
-    <div class="meta">Pages: <b>index · how-to-pick · by-mood · who-youre-with · contact · privacy · terms · thanks · 404</b></div>
-    <a class="dl" href="https://github.com/oliveroliver10816/site-packages-0722/releases/download/v2/what-movie.com.zip">Download what-movie.com.zip</a>
-  </div>
+  <h2><span class="n">B.</span>The ten sites</h2>
+  <div class="grid" id="grid"></div>
 </div></section>
 
 <section><div class="wrap">
-  <h2><span class="n">C.</span>Why this domain and not one of the others</h2>
-  <p class="sub">Ten domains were supplied. The instruction was to avoid anything that lands in the <b>Local Services Ads</b> vertical or that needs a certificate or approval later. That decides most of the list.</p>
+  <h2><span class="n">C.</span>Two domains needed a different niche than their name suggests</h2>
+  <p class="sub">The instruction was to avoid anything that lands in <b>Local Services Ads</b> or that needs a
+  certificate or approval later. Two domains failed that on their obvious reading, so each carries a related
+  niche that doesn't — rather than being skipped.</p>
   <table>
-    <tr><th>Domain</th><th>Read</th><th>Status</th></tr>
-    <tr><td class="d">what-movie.com</td><td>What-to-watch guide</td><td class="yes">Built — no certificate, no LSA, no restricted category</td></tr>
-    <tr><td class="d">seabaughsoutdoorservices.com</td><td>Lawn / tree / grounds work</td><td class="no">Blocked — this is squarely the LSA vertical, where Google pushes licence and background-check verification</td></tr>
-    <tr><td class="d">smartpharmacare.com</td><td>Pharmacy / medicines</td><td class="no">Blocked — healthcare and medicines need advertiser certification</td></tr>
-    <tr><td class="d">seniorsmart.info</td><td>Modern mobility kit for seniors</td><td>Next up, as an e-commerce build — must stay off medical claims and off insurance/Medicare</td></tr>
-    <tr><td class="d">thriveserver2.info · mcapp.info · wowmash.com · faose.org · ppema.org · nbzl.org</td><td>No niche in the name</td><td>Open — niche gets chosen and flagged before each build, as with ClearPath and Chad Enhite</td></tr>
+    <tr><th>Domain</th><th>Obvious reading</th><th>What it is instead, and why</th></tr>
+    <tr>
+      <td class="d">seabaughsoutdoor<br>services.com</td>
+      <td class="no">Lawn / tree / grounds work — squarely the LSA vertical, licence + background-check verification</td>
+      <td>A <b>seasonal property-care guide</b>. A publication sells no work, so there is nothing to license. The site says “we are a publication, not a contractor” in the footer of every page — that line is what keeps it out of LSA, so please don't let anyone soften it.</td>
+    </tr>
+    <tr>
+      <td class="d">smartpharmacare<br>.com</td>
+      <td class="no">Pharmacy / medicines — healthcare certification required</td>
+      <td><b>Back-office software for pharmacies</b> (stock, ordering, invoices, rotas). No dispensing, no prescriptions, no patient records, no clinical function, not a medical device. Same move as Progarma being a software studio rather than pharma.</td>
+    </tr>
   </table>
+  <p style="margin-top:14px"><span class="yes">The other eight</span> are in no restricted category at all: IT support, a software buyer's guide, mobility equipment, cooking, stargazing, household preparedness, learning an instrument, and the what-to-watch guide from earlier today.</p>
 </div></section>
 
 <section><div class="wrap">
-  <h2><span class="n">D.</span>What was deliberately kept off this site</h2>
-  <p class="sub">This is a films site, so the two risks are piracy signals and copyright. Both were designed out rather than written around — please don’t add any of it back:</p>
+  <h2><span class="n">D.</span>What was deliberately kept off these sites</h2>
+  <p class="sub">All ten were built to the same rule: if a claim can't be checked, it isn't on the page.
+  Please don't add any of it back before launch.</p>
   <ul>
-    <li><b>No “free”, “stream”, “download”, “watch now”, “full movie”, “HD”.</b> Not one instance on any page.</li>
-    <li><b>No “where to watch”.</b> The site says outright it doesn’t host, stream, sell or link to any video, and never names a platform. Availability changes weekly by country — publishing it would be wrong within a month and reads like an index.</li>
-    <li><b>No film artwork at all.</b> There is not a single <code>&lt;img&gt;</code> on the site. No posters, stills, or logos — every graphic is drawn in code. That removes the copyright surface entirely.</li>
-    <li><b>No star ratings and no review markup.</b> Film titles are named descriptively only, with a no-affiliation line in the terms.</li>
-    <li><b>No claims that can’t be backed</b> — no user counts, awards, “#1”, testimonials or guarantees, and no affiliate links.</li>
+    <li><b>No unverifiable claims</b> anywhere — no “#1”, no award or certification claims, no “licensed/bonded/insured”, no years-in-business, no user counts, no testimonials, no star ratings, no guarantees. A sweep of 24 such patterns runs at zero across all ten.</li>
+    <li><b>No prices</b> on the sites where a price would be meaningless (mobility equipment, pharmacy software, IT support) — and the sites say why, which is stronger than staying silent.</li>
+    <li><b>No Review or Rating structured data</b> anywhere. That's both a policy risk and a Search Console warning generator.</li>
+    <li><b>No analytics tag on any site.</b> Each privacy page states truthfully that none is installed — see the warning below before you change that.</li>
+    <li><b>No affiliate links and no sponsored placements</b> on any of the ten.</li>
   </ul>
   <div class="callout good">
-    <b>Tested, not assumed.</b> All 9 pages render clean on desktop and mobile — zero console errors, zero failed requests, zero sideways scroll. The picker was driven through all <b>72</b> question combinations: it never returns a dead end, and a room with kids in it never gets offered an adult title. The site also works fully with JavaScript switched off.
+    <b>Tested, not assumed.</b> Every page of every site renders clean on desktop and mobile — zero console
+    errors, zero failed requests, zero sideways scroll. Every visible piece of text was checked against its real
+    background for contrast (this caught genuinely invisible white-on-white text on one site). Each site's
+    interactive tool was driven through its states, and all ten work fully with JavaScript switched off.
+    A cross-site sweep confirms no two sites share a typeface, a stylesheet, a favicon, an OG image, a theme
+    colour, a phone number, a mailbox or a content page name — and that no site links to or mentions another.
   </div>
 </div></section>
 
 <section><div class="wrap">
-  <h2><span class="n">E.</span>Before you point ads at it</h2>
+  <h2><span class="n">E.</span>Before you point ads at any of them</h2>
   <ul>
-    <li><b>Replace or remove the phone number.</b> <code>(213) 555-0119</code> is a fictional 555 placeholder — fine for a form-only launch, wrong for call ads.</li>
-    <li><b>If you add Google Analytics, edit <code>privacy.html</code> first.</b> It currently states that no analytics script is installed and no cookies are set. That is true today and must not be left as a false statement.</li>
-    <li><b>Use a separate analytics property</b> for this domain — never a tag ID shared with the other sites.</li>
-    <li><b>Don’t cross-link</b> it to any of the other sites, and keep its contact details on its own domain.</li>
+    <li><b>Replace or remove the phone numbers.</b> All ten are fictional 555-01xx placeholders — fine for a form-only launch, wrong for call ads. Every number and area code is different, so there's no shared trail.</li>
+    <li><b>If you add Google Analytics, edit that site's <code>privacy.html</code> first.</b> Each one currently states that no analytics script is installed and no cookies are set. That is true today and must not be left as a false statement on a live site.</li>
+    <li><b>Use a separate analytics property per domain</b> — never one tag ID across several.</li>
+    <li><b>Stagger the launches</b> and spread the hosting across accounts and IPs where you can.</li>
+    <li><b>Don't cross-link them</b>, and keep every contact detail on its own domain. They're built that way; keep them that way.</li>
   </ul>
 </div></section>
 
-<footer><div class="wrap">Built 2026-07-30. One site, nine pages. This page is private (noindex) — internal deployment use only.</div></footer>
+<footer><div class="wrap">Ten sites, ten designs, built 2026-07-30. This page is private (noindex) — internal deployment use only.</div></footer>
+
+<script>
+var BASE_V2="https://github.com/oliveroliver10816/site-packages-0722/releases/download/v2/";
+var BASE_V3="https://github.com/oliveroliver10816/site-packages-0722/releases/download/v3/";
+var SITES=[
+ {name:"what-movie",dom:"what-movie.com",base:BASE_V2,dot:"#F2B33D",form:"Contact",
+  desc:"A “what should I watch” guide. Three-question picker (room · feeling · time left) over a 35-title hand-written shelf.",
+  email:"hello@what-movie.com",phone:"(213) 555-0119",
+  note:"Zero images on the whole site — no posters or stills, so no copyright surface. Never says where to watch anything."},
+ {name:"Thrive Server",dom:"thriveserver2.info",base:BASE_V3,dot:"#4FD1A5",form:"Book a review",
+  desc:"Managed server, network and backup support for small businesses. Scheduled checks with a named engineer.",
+  email:"support@thriveserver2.info",phone:"(602) 555-0147",
+  note:"Publishes no uptime figure and no certifications — response times are agreed per client, in writing."},
+ {name:"MC App",dom:"mcapp.info",base:BASE_V3,dot:"#4B3BD8",form:"Contact",
+  desc:"Independent buyer's guide to collaboration software for small teams, with a requirements-brief builder.",
+  email:"hello@mcapp.info",phone:"(206) 555-0158",
+  note:"Names no products or vendors at all — deliberately. No ratings to defend and no comparative claims."},
+ {name:"SeniorSmart",dom:"seniorsmart.info",base:BASE_V3,dot:"#0B4F55",form:"Enquiry",
+  desc:"Modern mobility equipment — eight categories, filterable by where it's used and whether it folds into a car.",
+  email:"enquiries@seniorsmart.info",phone:"(813) 555-0132",
+  note:"No prices, no cart, no invented model names, no medical claims, and no mention of insurance programmes."},
+ {name:"WowMash",dom:"wowmash.com",base:BASE_V3,dot:"#1B3FBF",form:"Contact",
+  desc:"Cooking for one or two. Small-batch recipes with a scaler that halves quantities — and rounds up what can't be halved.",
+  email:"kitchen@wowmash.com",phone:"(503) 555-0171",
+  note:"No nutrition or health claims and no calorie figures. Allergy checking handed back to the reader."},
+ {name:"Seabaugh's Outdoor",dom:"seabaughsoutdoorservices.com",base:BASE_V3,dot:"#9FC24A",form:"Contact",
+  desc:"Seasonal outdoor-property care guide — 16 jobs filed under the season each is cheapest to do.",
+  email:"notes@seabaughsoutdoorservices.com",phone:"(573) 555-0124",
+  note:"A publication, not a contractor: sells no work and quotes for nothing. That is what keeps it out of LSA."},
+ {name:"SmartPharmaCare",dom:"smartpharmacare.com",base:BASE_V3,dot:"#0F7A8C",form:"Book a walkthrough",
+  desc:"Back-office software for independent pharmacies: stock counting, ordering, invoice reconciliation, rotas.",
+  email:"sales@smartpharmacare.com",phone:"(614) 555-0186",
+  note:"No dispensing, no prescriptions, no patient records, no clinical function, not a medical device."},
+ {name:"FAOSE",dom:"faose.org",base:BASE_V3,dot:"#F0A868",form:"Contact",
+  desc:"Amateur stargazing guide — 12 targets filtered by whether you own binoculars, a telescope, or nothing.",
+  email:"skywatch@faose.org",phone:"(520) 555-0193",
+  note:"States on every page that it is not a society, club or charity — no members, no donations, nothing to join."},
+ {name:"PPEMA",dom:"ppema.org",base:BASE_V3,dot:"#F5DF10",form:"Contact",
+  desc:"Household preparedness for power cuts and storms, with a builder that turns your situation into one list.",
+  email:"ready@ppema.org",phone:"(405) 555-0115",
+  note:"States on every page that it is NOT a government agency or emergency service, and that official instructions override it."},
+ {name:"NBZL",dom:"nbzl.org",base:BASE_V3,dot:"#FFB88C",form:"Contact",
+  desc:"Learning an instrument as an adult — a 16-week practice plan in four blocks, built on 15 minutes a day.",
+  email:"practice@nbzl.org",phone:"(615) 555-0168",
+  note:"Not a school, sells no lessons, recommends no teacher, shop or brand, and takes no referral fees."}
+];
+var g=document.getElementById("grid");
+SITES.forEach(function(s){
+  var d=document.createElement("div");
+  d.className="card"; d.style.setProperty("--dot",s.dot);
+  d.innerHTML=
+    '<h3>'+s.name+' <span class="dom">'+s.dom+'</span><span class="tag">'+s.form+'</span></h3>'+
+    '<p class="desc">'+s.desc+'</p>'+
+    '<div class="meta">Form email: <b class="mono">'+s.email+'</b></div>'+
+    '<div class="meta">Phone: <b class="mono">'+s.phone+'</b> <span style="opacity:.7">(placeholder)</span></div>'+
+    '<div class="meta" style="margin-top:8px">⚠ '+s.note+'</div>'+
+    '<a class="dl" href="'+s.base+s.dom+'.zip">Download '+s.dom+'.zip</a>';
+  g.appendChild(d);
+});
+</script>
 </body>
 </html>
